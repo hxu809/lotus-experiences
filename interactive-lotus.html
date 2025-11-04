@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Five-Color Lotus</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        .lotus-container {
+            position: relative;
+            width: 90vmin;
+            max-width: 600px;
+            height: 90vmin;
+            max-height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        /* Petal base styles */
+        .petal {
+            stroke: #2a2a2a;
+            stroke-width: 2;
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out, filter 0.3s ease-in-out;
+            transform-origin: center;
+            cursor: pointer;
+        }
+
+        /* Individual petal colors with gradients */
+        .petal-center {
+            fill: url(#gradient-purple);
+        }
+
+        .petal-left-top {
+            fill: url(#gradient-red);
+        }
+
+        .petal-right-top {
+            fill: url(#gradient-blue);
+        }
+
+        .petal-left-bottom {
+            fill: url(#gradient-green);
+        }
+
+        .petal-right-bottom {
+            fill: url(#gradient-yellow);
+        }
+
+        /* Hover effects */
+        .petal:hover {
+            transform: scale(1.1);
+            opacity: 0.55;
+            filter: drop-shadow(0 0 15px currentColor);
+        }
+
+        /* Double-layer overlay effect using CSS */
+        .petal-wrapper {
+            position: relative;
+        }
+
+        /* Shadow petals for double-layer effect */
+        .shadow-petal {
+            stroke: #2a2a2a;
+            stroke-width: 2;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+            pointer-events: none;
+            filter: blur(1px);
+        }
+
+        .shadow-petal-center {
+            fill: url(#gradient-purple);
+        }
+
+        .shadow-petal-left-top {
+            fill: url(#gradient-red);
+        }
+
+        .shadow-petal-right-top {
+            fill: url(#gradient-blue);
+        }
+
+        .shadow-petal-left-bottom {
+            fill: url(#gradient-green);
+        }
+
+        .shadow-petal-right-bottom {
+            fill: url(#gradient-yellow);
+        }
+
+        /* Show shadow petals on hover */
+        .petal-center:hover ~ .shadow-petal-center,
+        .petal-left-top:hover ~ .shadow-petal-left-top,
+        .petal-right-top:hover ~ .shadow-petal-right-top,
+        .petal-left-bottom:hover ~ .shadow-petal-left-bottom,
+        .petal-right-bottom:hover ~ .shadow-petal-right-bottom {
+            opacity: 0.4;
+            transform: translate(4px, -4px) scale(1.15);
+        }
+
+        /* Dots styling */
+        .dots circle {
+            fill: #2a2a2a;
+        }
+
+        /* Responsive scaling */
+        @media (max-width: 768px) {
+            .lotus-container {
+                width: 95vmin;
+                height: 95vmin;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="lotus-container">
+        <svg viewBox="0 0 400 500" aria-label="Interactive five-color lotus" role="img">
+            <defs>
+                <!-- Gradient definitions for each petal color -->
+
+                <!-- Purple gradient for center petal -->
+                <radialGradient id="gradient-purple" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" style="stop-color:#d8b5ff;stop-opacity:1" />
+                    <stop offset="70%" style="stop-color:#9b5de5;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#6b2fb5;stop-opacity:1" />
+                </radialGradient>
+
+                <!-- Red gradient for left top petal -->
+                <radialGradient id="gradient-red" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" style="stop-color:#ffb5b5;stop-opacity:1" />
+                    <stop offset="70%" style="stop-color:#e63946;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#b01e2b;stop-opacity:1" />
+                </radialGradient>
+
+                <!-- Blue gradient for right top petal -->
+                <radialGradient id="gradient-blue" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" style="stop-color:#b5d5ff;stop-opacity:1" />
+                    <stop offset="70%" style="stop-color:#3a86ff;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#1a5fc5;stop-opacity:1" />
+                </radialGradient>
+
+                <!-- Green gradient for left bottom petal -->
+                <radialGradient id="gradient-green" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" style="stop-color:#b5ffb5;stop-opacity:1" />
+                    <stop offset="70%" style="stop-color:#06d6a0;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#04a577;stop-opacity:1" />
+                </radialGradient>
+
+                <!-- Yellow gradient for right bottom petal -->
+                <radialGradient id="gradient-yellow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" style="stop-color:#fff5b5;stop-opacity:1" />
+                    <stop offset="70%" style="stop-color:#ffd60a;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#d4a500;stop-opacity:1" />
+                </radialGradient>
+            </defs>
+
+            <!-- Top dots (small, medium, large from top to bottom) -->
+            <g class="dots dots-top">
+                <circle cx="200" cy="50" r="3" />
+                <circle cx="200" cy="65" r="4.5" />
+                <circle cx="200" cy="82" r="6" />
+            </g>
+
+            <!-- Lotus petals -->
+            <g class="lotus-petals">
+                <!-- Shadow petals (rendered first, behind main petals) -->
+                <path class="shadow-petal shadow-petal-center"
+                      d="M 200 120 Q 180 140 175 180 Q 172 220 180 250 Q 190 260 200 265 Q 210 260 220 250 Q 228 220 225 180 Q 220 140 200 120 Z" />
+
+                <path class="shadow-petal shadow-petal-left-top"
+                      d="M 180 150 Q 140 160 110 185 Q 95 200 90 220 Q 90 240 105 250 Q 120 255 135 250 Q 160 235 175 210 Q 182 185 180 150 Z" />
+
+                <path class="shadow-petal shadow-petal-right-top"
+                      d="M 220 150 Q 260 160 290 185 Q 305 200 310 220 Q 310 240 295 250 Q 280 255 265 250 Q 240 235 225 210 Q 218 185 220 150 Z" />
+
+                <path class="shadow-petal shadow-petal-left-bottom"
+                      d="M 175 270 Q 140 280 115 300 Q 95 315 85 335 Q 82 350 95 360 Q 110 365 125 358 Q 150 342 165 315 Q 173 295 175 270 Z" />
+
+                <path class="shadow-petal shadow-petal-right-bottom"
+                      d="M 225 270 Q 260 280 285 300 Q 305 315 315 335 Q 318 350 305 360 Q 290 365 275 358 Q 250 342 235 315 Q 227 295 225 270 Z" />
+
+                <!-- Main petals with titles for accessibility -->
+                <path class="petal petal-center"
+                      d="M 200 120 Q 180 140 175 180 Q 172 220 180 250 Q 190 260 200 265 Q 210 260 220 250 Q 228 220 225 180 Q 220 140 200 120 Z">
+                    <title>Purple petal - Center top</title>
+                </path>
+
+                <path class="petal petal-left-top"
+                      d="M 180 150 Q 140 160 110 185 Q 95 200 90 220 Q 90 240 105 250 Q 120 255 135 250 Q 160 235 175 210 Q 182 185 180 150 Z">
+                    <title>Red petal - Upper left</title>
+                </path>
+
+                <path class="petal petal-right-top"
+                      d="M 220 150 Q 260 160 290 185 Q 305 200 310 220 Q 310 240 295 250 Q 280 255 265 250 Q 240 235 225 210 Q 218 185 220 150 Z">
+                    <title>Blue petal - Upper right</title>
+                </path>
+
+                <path class="petal petal-left-bottom"
+                      d="M 175 270 Q 140 280 115 300 Q 95 315 85 335 Q 82 350 95 360 Q 110 365 125 358 Q 150 342 165 315 Q 173 295 175 270 Z">
+                    <title>Green petal - Lower left</title>
+                </path>
+
+                <path class="petal petal-right-bottom"
+                      d="M 225 270 Q 260 280 285 300 Q 305 315 315 335 Q 318 350 305 360 Q 290 365 275 358 Q 250 342 235 315 Q 227 295 225 270 Z">
+                    <title>Yellow petal - Lower right</title>
+                </path>
+            </g>
+
+            <!-- Bottom dots (large, medium, small from top to bottom) -->
+            <g class="dots dots-bottom">
+                <circle cx="200" cy="385" r="6" />
+                <circle cx="200" cy="402" r="4.5" />
+                <circle cx="200" cy="417" r="3" />
+            </g>
+        </svg>
+    </div>
+</body>
+</html>
